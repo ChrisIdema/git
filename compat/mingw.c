@@ -1448,6 +1448,7 @@ int mingw_chdir(const char *dirname)
 		CloseHandle(hnd);
 	}
 
+	setenv("PWD", dirname, 1);
 	result = _wchdir(normalize_ntpath(wdirname));
 	current_directory_len = GetCurrentDirectoryW(0, NULL);
 	return result;
